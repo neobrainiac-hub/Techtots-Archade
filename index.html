@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TechTots Arcade | Premium Mini-Games</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark-neon">
+    <!-- Animated Particle Background Container -->
+    <div id="particles-bg"></div>
+
+    <div class="app-layout">
+        <!-- Main Navigation -->
+        <header class="navbar glass">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="brand-icon">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 14C8 14 9.5 16 12 16C14.5 16 16 14 16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+                    <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+                </svg>
+                <h1 class="brand-text">TechTots <span class="accent-text">Arcade</span></h1>
+            </div>
+            
+            <div class="nav-controls">
+                <!-- Audio Toggle -->
+                <button id="btn-audio" class="icon-btn tooltip" aria-label="Toggle Audio" data-tooltip="Sound On">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </button>
+                
+                <!-- Settings Button -->
+                <button id="btn-settings" class="icon-btn tooltip" aria-label="Settings" data-tooltip="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+
+                <!-- Stats Button -->
+                <button id="btn-stats" class="action-btn outline-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20V10"></path>
+                        <path d="M18 20V4"></path>
+                        <path d="M6 20v-4"></path>
+                    </svg>
+                    <span>Stats</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Views Container -->
+        <main id="app-container">
+            
+            <!-- HUB VIEW (Home Screen) -->
+            <section id="hub-view" class="view active-view">
+                <div class="hub-header">
+                    <h2>Select a Challenge</h2>
+                    <p>Put your skills to the test!</p>
+                </div>
+
+                <div class="stats-summary glass panel">
+                    <div class="stat-box">
+                        <span class="stat-label">Total Games Played</span>
+                        <h3 class="stat-value" id="global-games-count">0</h3>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Achievements Unlocked</span>
+                        <h3 class="stat-value" id="global-achievements-count">0/5</h3>
+                    </div>
+                </div>
+
+                <div class="game-grid">
+                    <!-- Reflex Pulse Card -->
+                    <div class="game-card glass" data-game="reflex">
+                        <div class="card-icon gradient-reflex">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Reflex Pulse</h3>
+                            <p>Test your reaction speed. Tap exactly when you see the signal!</p>
+                            <span class="best-score tooltip" id="best-reflex" data-tooltip="Fastest Time">PB: -- ms</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+
+                    <!-- Memory Flip Card -->
+                    <div class="game-card glass" data-game="memory">
+                        <div class="card-icon gradient-memory">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Memory Flip</h3>
+                            <p>Match the hidden pairs as fast as you can. Train your brain!</p>
+                            <span class="best-score tooltip" id="best-memory" data-tooltip="Least Moves">PB: -- moves</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+
+                    <!-- Speed Tap Card -->
+                    <div class="game-card glass" data-game="tap">
+                        <div class="card-icon gradient-tap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20"></path>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Speed Tap</h3>
+                            <p>How many times can you tap in 10 seconds? Go crazy!</p>
+                            <span class="best-score tooltip" id="best-tap" data-tooltip="Most Taps">PB: -- taps</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+
+                    <!-- Echo Mind Card -->
+                    <div class="game-card glass" data-game="echo">
+                        <div class="card-icon gradient-echo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12a4 4 0 0 1 8 0"></path>
+                                <path d="M12 8v8"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Echo Mind: Rhythm Arena</h3>
+                            <p>Sync your taps to the beat. Solo and Local Multiplayer modes!</p>
+                            <span class="best-score tooltip" id="best-echo" data-tooltip="Highest Score">PB: -- pts</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+
+                    <!-- Color Match Card -->
+                    <div class="game-card glass" data-game="color">
+                        <div class="card-icon gradient-color">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+                                <path d="M7 7h10v10H7z"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Color Match</h3>
+                            <p>Find the odd color out! How fast are your eyes?</p>
+                            <span class="best-score tooltip" id="best-color" data-tooltip="Fastest Time">PB: -- ms</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+
+                    <!-- Number Pop Card -->
+                    <div class="game-card glass" data-game="pop">
+                        <div class="card-icon gradient-pop">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v10M7 12h10"></path>
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <h3>Number Pop</h3>
+                            <p>Pop the appearing dots as fast as you can. Don't miss!</p>
+                            <span class="best-score tooltip" id="best-pop" data-tooltip="Most Pops">PB: -- pops</span>
+                        </div>
+                        <button class="play-btn">Play Now</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GAME VIEW -->
+            <section id="game-view" class="view hidden-view">
+                <div class="game-header">
+                    <button id="btn-back-hub" class="action-btn flat-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Arcade Hub</span>
+                    </button>
+                    <h2 id="current-game-title">Game Title</h2>
+                    <div class="game-metrics" id="game-metrics-container">
+                        <div class="metric-pill glass">
+                            <span id="metric-1-label">Score</span>: <strong id="metric-1-value">0</strong>
+                        </div>
+                        <div class="metric-pill glass">
+                            <span id="metric-2-label">Time</span>: <strong id="metric-2-value">0.0s</strong>
+                        </div>
+                        <div class="metric-pill glass hidden" id="metric-3-container">
+                            <span id="metric-3-label">Combo</span>: <strong id="metric-3-value">0x</strong>
+                        </div>
+                        <div class="metric-pill glass hidden" id="metric-4-container">
+                            <span id="metric-4-label">Acc</span>: <strong id="metric-4-value">100%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-board" class="game-board-container">
+                    <!-- Dynamic game specific content will be injected here -->
+                </div>
+                
+                <div class="game-controls">
+                    <!-- Dynamic overlay for game start/restart -->
+                    <div id="game-overlay" class="overlay glass active-overlay">
+                        <h3 id="overlay-title">Ready?</h3>
+                        <p id="overlay-desc">Tap to start the game.</p>
+                        <button id="btn-game-action" class="primary-btn pulse-anim">Start Challenge</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Powered by <span class="accent-text font-bold">TechTots</span></p>
+        </footer>
+    </div> <!-- app-layout end -->
+
+    <!-- MODALS -->
+    
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+        <div class="modal-content glass panel">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-modal-btn icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Theme</label>
+                    <div class="theme-selector">
+                        <button class="theme-btn active" data-set-theme="dark-neon">Neon Dark</button>
+                        <button class="theme-btn" data-set-theme="light">Light Mode</button>
+                        <button class="theme-btn" data-set-theme="kids">Kids Pop</button>
+                        <button class="theme-btn locked" data-set-theme="sunset" id="theme-btn-sunset" title="Unlock by clearing Level 5 in Rhythm Arena">Sunset Glow 🔒</button>
+                        <button class="theme-btn locked" data-set-theme="cyber" id="theme-btn-cyber" title="Unlock by scoring 5000+ points in Rhythm Arena">Cyber Grid 🔒</button>
+                    </div>
+                </div>
+                <div class="setting-group row-flex">
+                    <label>Sound Effects</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-sfx" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-group row-flex">
+                    <label>Animations & Particles</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggle-anim" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <button id="clear-data-btn" class="danger-btn outline-btn mt-4">Reset All Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats & Achievements Modal -->
+    <div id="modal-stats" class="modal-backdrop hidden">
+        <div class="modal-content glass panel large-modal">
+            <div class="modal-header">
+                <h2>Your Progress</h2>
+                <button class="close-modal-btn icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="achievements-section">
+                    <h3>Achievements <span id="achv-counter" class="pill-counter">0/5</span></h3>
+                    <div class="achievement-list">
+                        <!-- Achievements injected by JS -->
+                        <div class="achv-item glass disabled" id="achv-first">
+                            <div class="achv-icon">🎮</div>
+                            <div class="achv-text">
+                                <h4>First Game Played</h4>
+                                <p>Launch any game in the arcade.</p>
+                            </div>
+                        </div>
+                        <div class="achv-item glass disabled" id="achv-reflex">
+                            <div class="achv-icon">⚡</div>
+                            <div class="achv-text">
+                                <h4>Fast Reflex</h4>
+                                <p>Score Under 300ms in Reflex Pulse.</p>
+                            </div>
+                        </div>
+                        <div class="achv-item glass disabled" id="achv-memory">
+                            <div class="achv-icon">🧠</div>
+                            <div class="achv-text">
+                                <h4>Memory Master</h4>
+                                <p>Solve Memory Flip in under 12 moves.</p>
+                            </div>
+                        </div>
+                        <div class="achv-item glass disabled" id="achv-color">
+                            <div class="achv-icon">🎨</div>
+                            <div class="achv-text">
+                                <h4>Eagle Eye</h4>
+                                <p>Score Under 1500ms in Color Match.</p>
+                            </div>
+                        </div>
+                        <div class="achv-item glass disabled" id="achv-pop">
+                            <div class="achv-icon">🎈</div>
+                            <div class="achv-text">
+                                <h4>Pop Star</h4>
+                                <p>Pop more than 40 dots in Number Pop.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result/Game Over Modal -->
+    <div id="modal-result" class="modal-backdrop hidden">
+        <div class="modal-content glass panel result-modal">
+            <div id="confetti-container"></div>
+            <div class="modal-header">
+                <h2 id="result-title">Game Over!</h2>
+            </div>
+            <div class="modal-body text-center">
+                <div class="result-score-display">
+                    <span id="result-score-label">Your Score</span>
+                    <h1 id="result-score-value" class="gradient-text">0</h1>
+                    <p id="result-best-text">New Personal Best! 🎉</p>
+                </div>
+                
+                <div class="result-actions">
+                    <button id="btn-replay" class="primary-btn">Play Again</button>
+                    <button id="btn-share" class="action-btn outline-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        <span>Share Score</span>
+                    </button>
+                    <button id="btn-result-hub" class="action-btn flat-btn">Back to Hub</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
